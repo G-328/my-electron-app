@@ -1,4 +1,3 @@
-require("dotenv").config();
 const {
   app,
   ipcMain,
@@ -8,8 +7,11 @@ const {
   MessageChannelMain,
 } = require("electron/main");
 const path = require("node:path");
-// 更新相关
-// require("update-electron-app")();
+
+if (app.isPackaged) {
+  require("update-electron-app")();
+}
+require("dotenv").config();
 
 const handleFileOpen = async () => {
   const { canceled, filePaths } = await dialog.showOpenDialog();
@@ -52,7 +54,7 @@ const createWindow = () => {
   win.loadFile("index.html");
 
   // Open the DevTools in development mode only.
-  if (process.env.NODE_ENV === 'development') {
+  if (process.env.NODE_ENV === "development") {
     win.webContents.openDevTools();
   }
 };
