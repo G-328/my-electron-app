@@ -1,6 +1,8 @@
 const { FusesPlugin } = require("@electron-forge/plugin-fuses");
 const { FuseV1Options, FuseVersion } = require("@electron/fuses");
 
+require("dotenv").config();
+
 module.exports = {
   packagerConfig: {
     asar: true,
@@ -9,19 +11,26 @@ module.exports = {
   makers: [
     {
       name: "@electron-forge/maker-squirrel",
-      config: {},
+      config: {
+        name: "my-electron-app",
+        setupExe: "my-electron-app-setup.exe",
+      },
+    },
+    {
+      name: "@electron-forge/maker-dmg",
+      config: {
+        format: "ULFO",
+      },
     },
     {
       name: "@electron-forge/maker-zip",
-      platforms: ["darwin", "linux"],
+      platforms: ["darwin"],
+      arch: ["arm64"],
     },
     {
-      name: "@electron-forge/maker-deb",
-      config: {},
-    },
-    {
-      name: "@electron-forge/maker-rpm",
-      config: {},
+      name: "@electron-forge/maker-zip",
+      platforms: ["win32"],
+      arch: ["x64"],
     },
   ],
   publishers: [
@@ -29,11 +38,13 @@ module.exports = {
       name: "@electron-forge/publisher-github",
       config: {
         repository: {
-          owner: "github-user-name",
-          name: "github-repo-name",
+          owner: "G-328",
+          name: "my-electron-app",
         },
-        prerelease: false,
         draft: true,
+        prerelease: false,
+        authToken: process.env.GITHUB_TOKEN,
+        generateReleaseNotes: true, // 自动生成 release notes（基于 commits）
       },
     },
   ],
