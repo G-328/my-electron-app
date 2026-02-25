@@ -9,7 +9,7 @@ const {
 } = require("electron/main");
 const path = require("node:path");
 if (app.isPackaged) {
-  require("update-electron-app")();
+  require("update-electron-app");
 }
 
 const handleFileOpen = async () => {
