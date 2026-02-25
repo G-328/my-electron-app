@@ -1,3 +1,4 @@
+require("dotenv").config();
 const {
   app,
   ipcMain,
@@ -7,11 +8,9 @@ const {
   MessageChannelMain,
 } = require("electron/main");
 const path = require("node:path");
-
 if (app.isPackaged) {
   require("update-electron-app")();
 }
-require("dotenv").config();
 
 const handleFileOpen = async () => {
   const { canceled, filePaths } = await dialog.showOpenDialog();

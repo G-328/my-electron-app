@@ -14,6 +14,10 @@
   },
   "author": "jinyong",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/G-328/my-electron-app.git"
+  },
   "devDependencies": {
     "@electron-forge/cli": "^7.9.0",
     "@electron-forge/maker-deb": "^7.9.0",
