@@ -10,16 +10,13 @@
       http-equiv="X-Content-Security-Policy"
       content="default-src 'self'; script-src 'self'"
     />
-    <title>Hello World!</title>
+    <title>贪吃蛇</title>
   </head>
   <body>
-    Title: <input id="title" />
-    <button id="setTitleBtn" type="button">Set</button>
-    <br />
-    <button type="button" id="openFilebtn">Open a File</button>
-    File path: <strong id="filePath"></strong>
-    <br />
-    Current value: <strong id="counter">0</strong>
+    <h1>贪吃蛇</h1>
+    <div>分数：<span id="score">0</span></div>
+    <div id="status">使用 W A S D 控制</div>
+    <canvas id="game" width="400" height="400"></canvas>
   </body>
   <script src="./renderer.js"></script>
 </html>
